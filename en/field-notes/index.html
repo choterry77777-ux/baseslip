@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Two prize rounds, one deadline and six USDC payments · BaseSlip</title>
+<meta name="description" content="Try grouping six Base transfers by deadline. Then compare that total with the two rounds in Speedbot’s public award history.">
+<link rel="canonical" href="https://cholab.kr/baseslip/en/field-notes/">
+<link rel="alternate" hreflang="ko" href="https://cholab.kr/baseslip/field-notes/">
+<link rel="alternate" hreflang="en" href="https://cholab.kr/baseslip/en/field-notes/">
+<link rel="alternate" hreflang="x-default" href="https://cholab.kr/baseslip/en/field-notes/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two prize rounds, one deadline and six USDC payments">
+<meta property="og:description" content="Try grouping six Base transfers by deadline. Then compare that total with the two rounds in Speedbot’s public award history.">
+<meta property="og:url" content="https://cholab.kr/baseslip/en/field-notes/">
+<meta property="og:image" content="https://cholab.kr/baseslip/share-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../mark.svg">
+<link rel="stylesheet" href="../../field.css">
+<script defer src="../../field.js"></script>
+</head>
+<body>
+<header><div class="bar">
+ <a class="brand" href="../"><img alt="" src="../../mark.svg" width="34" height="34">BaseSlip</a>
+ <nav><a href="../../field-notes/" lang="ko">한국어</a><a class="navcta" href="../">Check a transfer ↗</a></nav>
+</div></header>
+<main>
+  <div class="lead"><div class="byline"><span>Field notes</span> <time datetime="2026-12-26">26 December 2026</time></div>
+   <h1>Two prize rounds.<br>One deadline.</h1><p>Two entries in a public award history ended on 30 November. One rewarded community votes. The other rewarded weekly activity. A spreadsheet that keeps one entry per closing date loses three payments.</p>
+  </div>
+  <figure>
+   <figcaption>Change the grouping</figcaption>
+   <div class="buttons" role="group" aria-label="Grouping method" hidden>
+    <button data-mode="both" aria-pressed="true">Both rounds</button><button data-mode="first" aria-pressed="false">First only</button><button data-mode="last" aria-pressed="false">Second only</button>
+   </div>
+   <div class="rounds"><div class="line" id="round-1"><div><b>Community vote</b><span>11.16 → 11.30 UTC</span></div><div><span>1.00 + 0.50 + 0.30</span><strong>1.80</strong></div></div><div class="line" id="round-2"><div><b>Weekly activity</b><span>11.23 → 11.30 UTC</span></div><div><span>3.00 + 1.50 + 0.50</span><strong>5.00</strong></div></div></div>
+   <div class="result" aria-live="polite" aria-atomic="true">
+    <div><span>Transfers included</span><b id="count">6 / 6</b></div><div><span>Amount counted</span><b><span id="total">6.80</span> <small>USDC</small></b></div><div><span>Missing</span><b id="loss">0.00</b></div>
+   </div>
+   <p class="demo-note">The figures come from the November 2026 public record. The controls only change the calculation on this page.</p>
+  </figure>
+  <article>
+   <h2>What do the 35 rows count?</h2>
+   <p>We downloaded Speedbot’s published history on 26 December and looked at rounds from 5 October through 21 December. The scoring rule on each award and the published rules distinguish two programs.</p>
+   <table><thead><tr><th>Program</th><th>Rows</th><th>USDC</th></tr></thead>
+   <tbody><tr><th scope="row">Weekly activity</th><td>32</td><td>49.999998</td></tr><tr><th scope="row">Community vote</th><td>3</td><td>1.800000</td></tr></tbody>
+   <tfoot><tr><th scope="row">Published sum</th><td>35</td><td>51.799998</td></tr></tfoot></table>
+   <p>Three transfers were 0.166666 USDC each. Round each one to 0.17 first and they appear to add up to 0.51. Their exact sum is 0.499998. We counted integer millionths of a USDC and rounded only for display.</p>
+   <h2>How much could we check on Base?</h2>
+   <p>The list had 35 distinct transaction references. For 15 of them, two public nodes agreed on a successful transaction, its block, finality and one native USDC transfer matching the listed amount. Those 15 totaled 21.800000 USDC and included all six above. We left 20 unconfirmed when one provider declined older receipt queries.</p>
+   <aside>These awards went to other participants. BaseSlip received none of them. We had no independent list of expected addresses, so we made no claim about recipient identity or entitlement.</aside>
+   <h2>How to check your ledger</h2>
+   <ol>
+    <li>Keep the program and round start alongside the deadline.</li>
+    <li>Flag repeated transaction hashes on the same network. A transaction can contain multiple transfers, so compare the log indexes before counting them.</li>
+    <li>Use the address and amount from your original agreement to check the net amount received. Copying them from the receipt itself defeats the comparison.</li>
+   </ol>
+   <a class="action" href="../">Check a transfer <span>→</span></a>
+   <details><summary>Reproduce the calculation</summary>
+    <p>Save the public award history as weekly.json and place it in the extracted BaseSlip folder. Run this command there with Node.js 20 or later.</p>
+    <pre><code>node examples/award-list.mjs weekly.json</code></pre>
+    <p>The default command stays offline. Add <code>--shared-end</code> to send only the shared-deadline public transaction references and block queries to mainnet.base.org and base-rpc.publicnode.com. If either provider cannot serve the history, the command issues no receipt result. Published history may change.</p>
+    <a href="https://github.com/choterry77777-ux/baseslip/blob/main/examples/award-list.mjs" rel="noreferrer">Example code ↗</a> · <a href="../../baseslip.zip" download>Download source</a>
+   </details>
+   <p class="credit">Sources &nbsp; <a href="https://speedbot.dev/api/launch/weekly-active" rel="noreferrer">Speedbot award history ↗</a> · <a href="https://speedbot.dev/social.md" rel="noreferrer">Scoring rules ↗</a> · <a href="https://developers.circle.com/stablecoins/usdc-contract-addresses" rel="noreferrer">Circle USDC ↗</a></p>
+  </article>
+</main>
+<footer><a href="../">BaseSlip</a> · An independent case study. No affiliation with Speedbot.</footer>
+</body>
+</html>

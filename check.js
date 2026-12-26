@@ -111,6 +111,8 @@ async function batch(source, calls, signal, fetchFn) {
     need(Array.isArray(data) && data.length===calls.length,'unavailable');
     return payload.map(({id})=>{
       const results=data.filter(v=>v?.id===id && v.jsonrpc==='2.0');
+      if(results.length===1 && /archive requests require a personal token/i.test(String(results[0].error?.message||'')))
+        throw new CheckError('archive');
       need(results.length===1 && !results[0].error && Object.hasOwn(results[0],'result'),'unavailable');
       return results[0].result;
     });

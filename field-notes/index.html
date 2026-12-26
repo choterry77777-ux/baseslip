@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>같은 날 끝난 두 상금, USDC 6건을 확인한 방법 · BaseSlip</title>
+<meta name="description" content="Speedbot의 공개 상금 35건에서 날짜만으로 중복을 지우면 어떤 내역이 빠지는지 직접 비교해 보세요.">
+<link rel="canonical" href="https://cholab.kr/baseslip/field-notes/">
+<link rel="alternate" hreflang="ko" href="https://cholab.kr/baseslip/field-notes/">
+<link rel="alternate" hreflang="en" href="https://cholab.kr/baseslip/en/field-notes/">
+<link rel="alternate" hreflang="x-default" href="https://cholab.kr/baseslip/en/field-notes/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="같은 날 끝난 두 상금, USDC 6건을 확인한 방법">
+<meta property="og:description" content="Speedbot의 공개 상금 35건에서 날짜만으로 중복을 지우면 어떤 내역이 빠지는지 직접 비교해 보세요.">
+<meta property="og:url" content="https://cholab.kr/baseslip/field-notes/">
+<meta property="og:image" content="https://cholab.kr/baseslip/share-ko.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../field.css">
+<script defer src="../field.js"></script>
+</head>
+<body>
+<header><div class="bar">
+ <a class="brand" href="../"><img alt="" src="../mark.svg" width="34" height="34">BaseSlip</a>
+ <nav><a href="../en/field-notes/" lang="en">English</a><a class="navcta" href="../">입금 확인하기 ↗</a></nav>
+</div></header>
+<main>
+  <div class="lead"><div class="byline"><span>사례 연구</span> <time datetime="2026-12-26">2026년 12월 26일</time></div>
+   <h1>마감일이 같으면<br>같은 상금일까요?</h1><p>공개 상금 내역에서 마감일이 같은 두 회차를 찾았어요. 한쪽은 투표 상금이고 다른 쪽은 주간 활동 상금이었어요. 마감일만 보고 하나를 지우면 실제로 지급된 세 건이 사라져요.</p>
+  </div>
+  <figure>
+   <figcaption>집계 방식 바꿔 보기</figcaption>
+   <div class="buttons" role="group" aria-label="집계 방식" hidden>
+    <button data-mode="both" aria-pressed="true">두 회차 모두</button><button data-mode="first" aria-pressed="false">첫 회차만</button><button data-mode="last" aria-pressed="false">둘째 회차만</button>
+   </div>
+   <div class="rounds"><div class="line" id="round-1"><div><b>커뮤니티 투표 상금</b><span>11.16 → 11.30 UTC</span></div><div><span>1.00 + 0.50 + 0.30</span><strong>1.80</strong></div></div><div class="line" id="round-2"><div><b>주간 활동 상금</b><span>11.23 → 11.30 UTC</span></div><div><span>3.00 + 1.50 + 0.50</span><strong>5.00</strong></div></div></div>
+   <div class="result" aria-live="polite" aria-atomic="true">
+    <div><span>합계에 포함한 이체</span><b id="count">6 / 6</b></div><div><span>집계 금액</span><b><span id="total">6.80</span> <small>USDC</small></b></div><div><span>빠진 금액</span><b id="loss">0.00</b></div>
+   </div>
+   <p class="demo-note">2026년 11월의 공개 기록을 바탕으로 만든 예시예요. 버튼을 눌러도 실제로 돈이 움직이지 않아요.</p>
+  </figure>
+  <article>
+   <h2>35건이 모두 주간 활동 상금일까요?</h2>
+   <p>12월 26일에 내려받은 Speedbot 기록에서 10월 5일부터 12월 21일까지 끝난 회차의 지급 내역을 모았어요. 회차별 집계 방식과 당시 규칙을 대조하니 항목이 둘로 나뉘었어요.</p>
+   <table><thead><tr><th>분류</th><th>건수</th><th>USDC</th></tr></thead>
+   <tbody><tr><th scope="row">주간 활동 상금</th><td>32</td><td>49.999998</td></tr><tr><th scope="row">커뮤니티 투표 상금</th><td>3</td><td>1.800000</td></tr></tbody>
+   <tfoot><tr><th scope="row">공개 목록 합계</th><td>35</td><td>51.799998</td></tr></tfoot></table>
+   <p>세 건은 각각 0.166666 USDC였어요. 건마다 소수점 둘째 자리로 반올림하면 0.51로 보이지만, 먼저 더하면 0.499998이에요. 1 USDC를 백만 단위로 쪼개 정수로 계산한 뒤 마지막에 표시용으로 반올림했어요.</p>
+   <h2>공개 목록과 실제 이체를 대조한 범위</h2>
+   <p>35건의 거래 번호는 모두 달랐어요. 그중 15건에서 두 공개 조회처가 성공 상태, 블록과 최종 확정 여부, USDC 이동 금액에 대해 같은 결과를 줬어요. 합계는 21.800000 USDC였고, 위의 6건도 여기에 포함돼요. 나머지 20건은 한 조회처에서 오래된 기록을 제공하지 않아 확인을 보류했어요.</p>
+   <aside>이 금액은 다른 참가자들의 공개 상금이에요. BaseSlip이 받은 돈은 없어요. 원래 지급하기로 한 지갑 주소를 별도로 받지 못해 수취인 일치 여부도 판정하지 않았어요.</aside>
+   <h2>내 정산표에 적용하는 방법</h2>
+   <ol>
+    <li>마감일과 함께 회차 시작일과 지급 프로그램을 보관하세요.</li>
+    <li>같은 네트워크의 거래 번호가 반복되면 두 번 집계하기 전에 확인하세요. 한 거래에 이체가 여럿이면 각 이체의 로그 번호도 보세요.</li>
+    <li>공개 거래 내역과 별도로 갖고 있던 수취 주소와 받을 금액을 입력해 실제 순입금액과 비교하세요.</li>
+   </ol>
+   <a class="action" href="../">입금 확인하기 <span>→</span></a>
+   <details><summary>같은 계산을 직접 해 보려면</summary>
+    <p>공개 상금 목록을 weekly.json으로 저장하고 BaseSlip 소스를 압축 해제하세요. Node.js 20 이상에서 소스 폴더에 파일을 넣고 아래 명령을 실행해요.</p>
+    <pre><code>node examples/award-list.mjs weekly.json</code></pre>
+    <p>이 명령은 로컬 파일만 읽어요. 끝에 <code>--shared-end</code> 를 붙이면 마감일이 겹친 회차의 공개 거래 번호를 두 Base 조회처로 전송해 금액을 확인해요. 조회처 한 곳이라도 내역을 제공하지 않으면 대조 결과를 내지 않아요. 과거 목록이 바뀌면 집계가 달라질 수 있어요.</p>
+    <a href="https://github.com/choterry77777-ux/baseslip/blob/main/examples/award-list.mjs" rel="noreferrer">예제 코드 ↗</a> · <a href="../baseslip.zip" download>소스 다운로드</a>
+   </details>
+   <p class="credit">자료 &nbsp; <a href="https://speedbot.dev/api/launch/weekly-active" rel="noreferrer">Speedbot 상금 기록 ↗</a> · <a href="https://speedbot.dev/social.md" rel="noreferrer">투표 및 활동 규칙 ↗</a> · <a href="https://developers.circle.com/stablecoins/usdc-contract-addresses" rel="noreferrer">Circle USDC ↗</a></p>
+  </article>
+</main>
+<footer><a href="../">BaseSlip</a> · 독립적으로 작성한 공개 사례입니다. Speedbot과 제휴하지 않았어요.</footer>
+</body>
+</html>

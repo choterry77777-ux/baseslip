@@ -43,6 +43,19 @@ node cli.mjs --response receipt.txt --to EXPECTED_PAYEE --amount 0.25
 
 Pass `--response -` to read from stdin. Only a successful response for `eip155:8453` with a transaction hash is eligible for a lookup. The full header stays local. The response's success flag is never enough to count payment. Both nodes must report a finalized transfer and the expected payee and net amount must match. A conflicting reported amount or an indirect or ambiguous payer claim triggers manual review. Routed flows may require inspection. This does not prove an API delivered a service or that an invoice is unique.
 
+## An example with six public transfers
+
+[Read the case study](https://cholab.kr/baseslip/en/field-notes/) · [한국어](https://cholab.kr/baseslip/field-notes/)
+
+Two prize programs ended on the same date. Keeping only the first or last row for that date discards three different transfers. Save the [public history](https://speedbot.dev/api/launch/weekly-active) as `weekly.json` alongside this README. Run the first command to aggregate the specified historical period offline. The second also checks the public transfers for the overlapping rounds using the two public RPCs.
+
+```sh
+node examples/award-list.mjs weekly.json
+node examples/award-list.mjs weekly.json --shared-end
+```
+
+This is a worked example for the snapshot of 26 December 2026, limited to rounds from 5 October through 21 December. Results can change if the public history changes. A repeated transaction reference stops the calculation. There is no independent list of expected recipients, so **amounts observed** cannot be used as proof of payment to a particular party. A public node can decline older requests. In that case the checker withholds the result. The default local calculation still works.
+
 ## Verification boundaries
 
 The reader uses [Base mainnet](https://docs.base.org/get-started/connect-to-base) (8453), the [Circle USDC contract](https://developers.circle.com/stablecoins/usdc-contract-addresses) and the [Transfer event](https://eips.ethereum.org/EIPS/eip-20). Other chains, USDbC, lookalike tokens, approval events, reverted calls and self-transfers cannot produce a match. A net amount is computed within one transaction. It is not a current balance.

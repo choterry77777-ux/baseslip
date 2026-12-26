@@ -123,7 +123,7 @@ dd{font:500 13px/1.45 var(--mono);text-align:right}
 .after{gap:12px;color:var(--soft);font-size:15px;flex-wrap:wrap;padding:22px 0}
 .guide{display:grid;grid-template-columns:.8fr 1.2fr;gap:9%;padding:54px 0 68px}
 h2{font-size:30px;font-weight:690;letter-spacing:-.04em;line-height:1.25}
-.guide h2{margin:12px 0}
+.study-link{margin-top:12px}.study-link a{gap:5px;align-items:center}.guide h2{margin:12px 0}
 .explain,.questions p,dialog p{font-size:15px;color:var(--soft);line-height:1.7}
 .explain{margin:16px 0}
 details{border-bottom:1px solid var(--line)}

@@ -18,6 +18,7 @@ const errors={
  badTx:t('BaseScan 거래 링크 또는 0x로 시작하는 66자 공개 거래 해시를 입력하세요.','Enter a BaseScan transaction link or a public 66-character transaction hash starting with 0x.'),
  badAddress:t('0x로 시작하는 42자 수신 주소를 확인하세요. USDC 계약 주소는 받을 주소가 아니에요.','Check the 42-character recipient address. Do not enter the USDC contract or the zero address.'),
  badAmount:t('쉼표 없이 0보다 큰 숫자를 입력하세요. 소수점 아래 여섯 자리까지 가능해요.','Enter a positive amount without commas, up to six decimal places.'),
+ archive:t('조회처 한 곳에서 과거 거래 기록을 제공하지 않아요. 이 거래는 확인을 보류했어요. BaseScan에서 거래 상태와 USDC 입출금 내역을 따로 확인하세요.','A source cannot serve this older receipt. Payment remains unverified. Check the status and native USDC transfers on BaseScan independently.'),
  unavailable:t('두 조회처의 응답을 모두 받을 수 없어요. 거래가 확인되지 않았어요. 잠시 후 다시 시도하세요.','Could not reach both sources. No payment was verified. Try again shortly.'),
  timeout:t('응답이 지연되고 있어요. 입금 여부는 아직 확인할 수 없어요.','The lookup timed out. The payment is unverified.'),
  notFound:t('두 곳에서 이 거래를 찾지 못했어요. 네트워크와 거래 해시를 확인하거나 처리 후 다시 조회하세요.','Neither node found a receipt. Check the network and hash or wait for the transaction to land.'),
