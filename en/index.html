@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f8f9f5">
@@ -109,10 +110,11 @@
    <details><summary>What counts as a match?</summary><p>Enter both the expected address and amount. We subtract outgoing USDC from incoming USDC for that address within this transaction. A match requires exact agreement to six decimals, a successful receipt, identical block and transfer data, and a finalized block on both nodes. Check for reused transactions separately.</p></details>
    <details id="data"><summary>What leaves my device?</summary><p>Our host may keep normal page access logs. When you check, your browser sends the public transaction hash and block queries to mainnet.base.org and base-rpc.publicnode.com. They can see your IP address. Your expected amount and address stay in the browser. Shared links include the transaction hash, which reveals its public history.</p></details>
    <details><summary>Can I keep a record?</summary><p>Print the report or export CSV or JSON after a lookup. Files include public addresses and the transaction hash. Anyone can modify a file, so check the public transaction again before relying on it. This report is not a tax invoice.</p></details>
+   <details id="office"><summary>Can I match my orders against a payment export?</summary><p>Request a separate tool for your two files. For example, count a repeated payment ID once and list orders with no payment. Describe the columns with two or three invented rows. Keep real records private. The first three qualifying requests across all channels are free. <a href="https://cholab.kr/make/office/en/#order" rel="noreferrer noopener">Check availability and request a tool ↗</a></p></details>
   </div>
  </section>
 </main>
-<footer><div class="wrap foot"><a href="https://cholab.kr/" class="footerbrand">cholab</a><span>Independent open-source tool. No affiliation with Base or Circle.</span><a href="../baseslip.zip" download>Source code</a><button class="text" data-tip>Support BaseSlip <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button></div></footer>
+<footer><div class="wrap foot"><a href="https://cholab.kr/make/office/en/#order" class="footerbrand" rel="noreferrer noopener">Request a tool ↗</a><span>Independent open-source tool. No affiliation with Base or Circle.</span><a href="../baseslip.zip" download>Source code</a><button class="text" data-tip>Support BaseSlip <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button></div></footer>
 <dialog id="tip" aria-labelledby="tipTitle">
  <div class="flex"><div class="eyebrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> BASESLIP</div><button type="button" id="closeTip" aria-label="Close"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
  <h2 id="tipTitle">Support BaseSlip</h2>

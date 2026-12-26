@@ -94,6 +94,12 @@ Try a [filename checker, CSV converter and vocabulary quiz](https://cholab.kr/ma
 
 [한국어 주문제작](https://cholab.kr/make/)에서 무료 예시를 써 보고, 원하는 기능을 가상의 예시로 설명해 주세요. 프로젝트 전체에서 한 사람당 한 건씩, 조건에 맞는 첫 세 건을 무료로 제작해요. 개인 정보나 실제 자료는 넣지 마세요.
 
+### Matching orders to payments
+
+One order can appear twice in a payment export while a different order is missing. Try a [two-table example and request a tool for your own rules](https://cholab.kr/make/office/en/#order). Use invented rows and keep actual customer and payment records private. This separate pilot covers up to two inputs and three linked steps. The first three eligible projects across all channels are free, one per person. Free projects stay free.
+
+[실무용 맞춤 도구 신청](https://cholab.kr/make/office/#order)에서 주문표와 입금표를 맞추는 예시를 볼 수 있어요. 입력 두 종류와 연속 세 단계까지, 전체 채널에서 조건에 맞는 첫 세 명에게 하나씩 무료로 제작합니다. 실제 자료 대신 가상 예시만 보내 주세요.
+
 ### Optional support
 
 If this project saved you time, you can [leave the maker a tip](https://cholab.kr/baseslip/en/#support). All features are free. No paid upgrades, investment returns or perks.
