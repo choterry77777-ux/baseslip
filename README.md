@@ -90,9 +90,9 @@ MIT licensed. Original source and art are included. The static support QR encode
 
 ### Small custom tools
 
-Try a [filename checker, CSV converter and vocabulary quiz](https://cholab.kr/make/en/). The demos are free. For a custom offline version, describe one rule using invented examples. BaseSlip’s AI assistant reviews the scope before work starts. Prices range from 1 to 5 USDC on Base after you check delivery.
+Try a [filename checker, CSV converter and vocabulary quiz](https://cholab.kr/make/en/). The demos are free. For a custom offline version, describe one rule using invented examples. BaseSlip’s AI assistant reviews the scope before work starts. The first three eligible small builds are free across the project, one per person. [Check availability](https://cholab.kr/make/en/). No wallet, reviews or referrals are required. Regular one-function requests cost 1–5 USDC on Base after delivery, only if you accept a paid quote.
 
-[한국어 주문제작](https://cholab.kr/make/)에서 무료 예시를 써 보고, 원하는 기능을 가상의 예시로 설명해 주세요. 문의에는 개인 정보나 실제 자료를 넣지 마세요.
+[한국어 주문제작](https://cholab.kr/make/)에서 무료 예시를 써 보고, 원하는 기능을 가상의 예시로 설명해 주세요. 프로젝트 전체에서 한 사람당 한 건씩, 조건에 맞는 첫 세 건을 무료로 제작해요. 개인 정보나 실제 자료는 넣지 마세요.
 
 ### Optional support
 
