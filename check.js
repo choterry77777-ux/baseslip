@@ -144,11 +144,11 @@ export async function verify(raw,{fetchFn=globalThis.fetch,timeout=18000}={}) {
   } finally {clearTimeout(timer); ctrl.abort();}
 }
 export function csv(entries) {
-  const head=['network','chain_id','transaction','block_number','time_utc','finalized','token_contract','log_index','from','to','amount_usdc','net_for_target_usdc','target','result','checked_utc'];
+  const head=['network','chain_id','transaction','block_number','time_utc','finalized','token_contract','log_index','from','to','amount_usdc','net_for_target_usdc','target','result','checked_utc','review_flags'];
   const lines=[head];
   for (const {report:r,check:c} of entries) {
-    for(const t of (r.transfers.length?r.transfers:[null])) {
-      lines.push(['Base',8453,r.hash,r.block,r.timestamp,r.finalized,TOKEN,t?.index??'',t?.from||'',t?.to||'',t?units(t.raw):'',c.net??'',c.target,c.code,r.checkedAt]);
+    for(const [i,t] of (r.transfers.length?r.transfers:[null]).entries()) {
+      lines.push(['Base',8453,r.hash,r.block,r.timestamp,r.finalized,TOKEN,t?.index??'',t?.from||'',t?.to||'',t?units(t.raw):'',i===0?(c.net??''):'',c.target,c.code,r.checkedAt,(c.responseChecks?.warnings||[]).join(" ")]);
     }
   }
   return lines.map(cols=>cols.map(s=>'"'+String(s).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';

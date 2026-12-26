@@ -29,9 +29,19 @@ node cli.mjs PUBLIC_BASESCAN_TX_URL --to RECIPIENT_ADDRESS --amount 100
 node cli.mjs --file payments.tsv --csv > transfers.csv
 ```
 
-Use a UTF-8 TSV with no header, one public transaction per line. Separate the URL or hash, optional recipient, and optional expected amount with tabs. A batch accepts at most 20 transactions and refuses duplicate hashes. Each CSV row describes an event. The net amount refers to the transaction and target, so never sum that column across events.
+Use a UTF-8 TSV with no header, one public transaction per line. Separate the URL or hash, optional recipient, and optional expected amount with tabs. A batch accepts at most 20 transactions and refuses duplicate hashes. Each CSV row describes an event. The net amount is populated once per transaction, on the first event row.
 
 Exit code 0 means every row matched and finalized. Code 1 means at least one row did not match or had insufficient expectations. Code 2 means invalid input or a lookup problem. A failed network check issues no report.
+
+## Check a public x402 v2 settlement response
+
+The CLI can read a single [PAYMENT-RESPONSE](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/http.md) header, its Base64 value, or the decoded [SettlementResponse](https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md) JSON. Use the public response only. Never supply a PAYMENT-SIGNATURE, auth header or full HTTP log.
+
+```sh
+node cli.mjs --response receipt.txt --to EXPECTED_PAYEE --amount 0.25
+```
+
+Pass `--response -` to read from stdin. Only a successful response for `eip155:8453` with a transaction hash is eligible for a lookup. The full header stays local. The response's success flag is never enough to count payment. Both nodes must report a finalized transfer and the expected payee and net amount must match. A conflicting reported amount or an indirect or ambiguous payer claim triggers manual review. Routed flows may require inspection. This does not prove an API delivered a service or that an invoice is unique.
 
 ## Verification boundaries
 
@@ -45,7 +55,7 @@ An address does not identify a person or prove why money moved. Keep a separate 
 
 [BaseSlip](https://cholab.kr/baseslip/)에 공개 거래 링크를 붙여 넣고 받을 주소와 금액을 입력하세요. 거래 안에서 해당 주소로 들어온 USDC와 나간 USDC의 차액을 대조해요. 확인할 주소와 금액을 모두 입력하고 두 조회처에서 최종 확정까지 확인해야 **입금 일치**로 표시돼요. 같은 거래를 다른 청구서에 이미 사용했는지는 따로 확인하세요.
 
-주소나 복구 문구를 지갑과 연결할 필요가 없어요. 개인키나 복구 문구를 입력하지 마세요. 저장한 자료에는 공개 거래 내역이 들어 있어요. 다른 사람에게 전달할 때 공개 범위를 확인하세요.
+지갑을 연결할 필요는 없어요. 개인키나 복구 문구를 입력하지 마세요. 저장한 자료에는 공개 거래 내역이 들어 있어요. 다른 사람에게 전달할 때 공개 범위를 확인하세요.
 
 ## Project
 

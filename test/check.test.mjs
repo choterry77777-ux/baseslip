@@ -93,3 +93,36 @@ test('export includes original transfer and amount precision',()=>{
  const r=report([log(a,b,17n)]);const s=csv([{report:r,check:decide(r)}]);
  assert.ok(s.includes(hash));assert.ok(s.includes('"0.000017"'));assert.equal(s.trim().split('\r\n').length,2);
 });
+import {parseResponse,reconcile} from '../settlement.js';
+const publicResponse={network:'eip155:8453',success:true,transaction:hash,payer:a,amount:'1250000'};
+const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64');
+test('x402 v2 public responses decode locally with only supported claims',()=>{
+ const data={...publicResponse,extensions:{note:'synthetic'}};
+ for(const input of [JSON.stringify(data),encode(data),'payment-response: '+encode(data)]){
+  const parsed=parseResponse(input);
+  assert.deepEqual(parsed,{hash,payer:a,amount:'1250000'});
+  assert.equal(reconcile(parsed,report(),b,'1.25').code,'matched');
+ }
+});
+test('failed, malformed, wrong-network or authorization headers are rejected',()=>{
+ for(const change of [{network:'eip155:84532'},{success:false},{success:1},{payer:b+'n'},{transaction:''},{amount:'1.2'},{signature:'invalid'},{errorReason:'settlement_pending'}]){
+  assert.throws(()=>parseResponse(encode({...publicResponse,...change})));
+ }
+ for(const raw of ['PAYMENT-SIGNATURE: '+encode(publicResponse),'abc','null','[]','a'.repeat(16385),'bad header\n'+encode(publicResponse)])assert.throws(()=>parseResponse(raw));
+});
+test('x402 amount and payer are untrusted and require review on conflict',()=>{
+ const claim=parseResponse(encode(publicResponse));
+ assert.equal(reconcile({...claim,payer:c},report(),b,'1.25').code,'responseReview');
+ assert.equal(reconcile({...claim,amount:'100'},report(),b,'1.25').code,'responseReview');
+ assert.equal(reconcile(claim,report(),b,'1.24').code,'wrongAmount');
+ assert.equal(reconcile(claim,report(),c,'1.25').code,'wrongTo');
+ assert.throws(()=>reconcile(claim,report(),'','1.25'));
+ assert.throws(()=>reconcile(claim,report(),b,''));
+ assert.throws(()=>reconcile(claim,{...report(),hash:other},b,'1.25'));
+});
+test('export counts the net amount only once across related events',()=>{
+ const r=report([log(a,b,1250000n),log(b,c,250000n,1)]);
+ const text=csv([{report:r,check:decide(r,b,'1')}]).trim().split('\r\n');
+ assert.equal(text.length,3);
+ assert.equal(text[1].split(',')[11],'"1"');assert.equal(text[2].split(',')[11],'""');
+});

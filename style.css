@@ -144,8 +144,8 @@ dialog h2{margin:13px 0}dialog .eyebrow{color:var(--sea)}
 dialog .legal{font-size:13px;margin:14px 0 10px;line-height:1.55}
 .qrbox{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;margin:13px 0 20px}
 .qrbox strong{font-size:15px}
-.addr{font:14px/1.5 var(--mono);word-break:break-all;padding:12px;border:1px solid var(--line);background:#f6f8f5;border-radius:10px;user-select:all}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:8;box-shadow:0 12px 35px #18382736;border-radius:14px;background:#142e27;color:white;padding:12px 20px;min-width:min(240px,80%);text-align:center;font-size:14px}
+.addr{font:14px/1.5 var(--mono);width:100%;display:flex;justify-content:center;flex-wrap:wrap;padding:12px;border:1px solid var(--line);background:#f6f8f5;border-radius:10px;user-select:all}
+.addr span{display:block;overflow-wrap:anywhere}#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:8;box-shadow:0 12px 35px #18382736;border-radius:14px;background:#142e27;color:white;padding:12px 20px;min-width:min(240px,80%);text-align:center;font-size:14px}
 @media(max-width:1040px){
  .wrap{width:91%}.hero{gap:32px;grid-template-columns:1fr 1fr}.stage{padding:24px 20px;min-height:565px}.ticket{width:92%}
  h1{font-size:49px}h1:lang(ko){font-size:43px}.lede{font-size:16px}
