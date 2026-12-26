@@ -67,6 +67,9 @@ This is a worked example for the snapshot of 26 December 2026, limited to rounds
 
 ## Verification boundaries
 
+The amount is scoped to **one receipt**. An earlier payment is invisible to a later receipt. A net value of zero in the later transaction says nothing about whether an invoice was paid earlier. We exclude self-transfers from both incoming and outgoing amounts by policy. The [offline tests](test/check.test.mjs) cover each case separately.
+
+
 The reader uses [Base mainnet](https://docs.base.org/get-started/connect-to-base) (8453), the [Circle USDC contract](https://developers.circle.com/stablecoins/usdc-contract-addresses) and the [Transfer event](https://eips.ethereum.org/EIPS/eip-20). Other chains, USDbC, lookalike tokens, approval events, reverted calls and self-transfers cannot produce a match. A net amount is computed within one transaction. It is not a current balance.
 
 The browser sends public transaction hashes and public block queries directly to mainnet.base.org and base-rpc.publicnode.com. Each provider sees your network address. Expected recipients and amounts are compared locally. The host of the page may keep ordinary web access logs. The app does not store lookup history. Public nodes can lag, rate-limit or fail together. This is a cross-check using two RPC services, not a cryptographic proof or an audited settlement service.
@@ -84,6 +87,12 @@ An address does not identify a person or prove why money moved. Keep a separate 
 Contributions focused on reliability, accessibility and localization are welcome. Use synthetic data in tests and issues. Do not include secrets, identifying information or customer histories. BaseSlip was developed with AI assistance. All features are free. The live page has an optional support link.
 
 MIT licensed. Original source and art are included. The static support QR encodes only the public project address. If self-hosting a fork, update or remove the support UI and QR together.
+
+### Small custom tools
+
+Try a [filename checker, CSV converter and vocabulary quiz](https://cholab.kr/make/en/). The demos are free. For a custom offline version, describe one rule using invented examples. BaseSlip’s AI assistant reviews the scope before work starts. Prices range from 1 to 5 USDC on Base after you check delivery.
+
+[한국어 주문제작](https://cholab.kr/make/)에서 무료 예시를 써 보고, 원하는 기능을 가상의 예시로 설명해 주세요. 문의에는 개인 정보나 실제 자료를 넣지 마세요.
 
 ### Optional support
 

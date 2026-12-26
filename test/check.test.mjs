@@ -169,3 +169,26 @@ test('streaming JSON accepts split chunks, refuses malformed UTF-8 and empty bod
  assert.equal((await verify(hash,{fetchFn})).hash,hash);
  for (const body of [null,new Uint8Array([255,255])])await assert.rejects(verify(hash,{fetchFn:async()=>new Response(body)}),error('unavailable'));
 });
+
+test('self-transfer policy: including a self-transfer changes neither incoming nor outgoing',()=>{
+ const base=decide(report([log(a,b,250000n)]),b,'0.25');
+ const withSelf=decide(report([log(a,b,250000n),log(b,b,450000n,1)]),b,'0.25');
+ assert.deepEqual(withSelf,base,'self-transfer must not affect amounts, recipients or senders');
+ const onlySelf=decide(report([log(b,b,450000n)]),b,'0.25');
+ assert.deepEqual([onlySelf.code,onlySelf.incoming,onlySelf.outgoing,onlySelf.net],['noCredit','0','0','0']);
+});
+test('a receipt cannot establish payment history: an earlier credit is outside this check',()=>{
+ const earlier=decide(report([log(a,b,250000n)]),b,'0.25');
+ const later=decide(report([log(a,c,350000n)]),b,'0.25');
+ assert.equal(earlier.code,'matched');
+ assert.equal(later.code,'wrongTo','no transfer to the requested recipient in this receipt');
+ assert.equal(later.net,'0','zero is scoped to this receipt, even when another receipt matched');
+});
+test('receipt net rule: a 50000-unit refund leaves 200000 of the requested 250000',()=>{
+ const d=decide(report([log(a,b,250000n),log(b,c,50000n,1)]),b,'0.25');
+ const expected=micro(d.expected),actual=micro(d.net);
+ const reason='receipt net: expected '+expected+' base units, got '+actual;
+ assert.equal(d.code,'wrongAmount',reason);
+ assert.deepEqual([expected,actual],[250000n,200000n],reason);
+ assert.equal(reason,'receipt net: expected 250000 base units, got 200000');
+});
