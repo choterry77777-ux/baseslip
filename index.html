@@ -100,7 +100,7 @@
   <h3>이 거래의 USDC 이동 내역</h3><div id="event-list"></div>
   <p class="explain">같은 거래를 두 청구서에 중복으로 적용하지 마세요. 블록체인 내역만으로는 보낸 사람의 신원이나 거래 목적을 확인할 수 없어요.</p>
  </section>
- <div class="after" hidden id="after"><span>도움이 됐다면 도구를 다른 사람에게 알려 주세요.</span><button data-tip class="text"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> 개발 후원</button></div>
+ <div class="after" hidden id="after"><span>도움이 됐다면 도구를 다른 사람에게 알려 주세요.</span><button data-tip class="text"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> 제작자 후원</button></div>
  <section class="guide" id="guide">
   <div><p class="cap">검증 기준</p><h2>확인 방법</h2><p class="explain">공개된 블록체인 기록을 읽어요. 여러 건을 확인할 때는 별도 패키지가 필요 없는 명령줄 도구를 써 보세요.</p><a href="./baseslip.zip" class="text" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg> 소스와 일괄 조회 도구 받기</a><p class="study-link"><a class="text" href="field-notes/">공개 상금 35건을 대조한 방법 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></p></div>
   <div class="questions">
@@ -111,19 +111,22 @@
   </div>
  </section>
 </main>
-<footer><div class="wrap foot"><a href="https://cholab.kr/" class="footerbrand">cholab</a><span>독립적으로 만든 공개 도구예요. Base 및 Circle과 제휴하지 않았어요.</span><a href="./baseslip.zip" download>소스 코드</a><button class="text" data-tip>개발 후원 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button></div></footer>
+<footer><div class="wrap foot"><a href="https://cholab.kr/" class="footerbrand">cholab</a><span>독립적으로 만든 공개 도구예요. Base 및 Circle과 제휴하지 않았어요.</span><a href="./baseslip.zip" download>소스 코드</a><button class="text" data-tip>제작자 후원 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button></div></footer>
 <dialog id="tip" aria-labelledby="tipTitle">
  <div class="flex"><div class="eyebrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> BASESLIP</div><button type="button" id="closeTip" aria-label="닫기"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
- <h2 id="tipTitle">BaseSlip 개발 후원</h2>
- <p>모든 기능을 무료로 쓸 수 있어요. 도움이 됐다면 공개 도구 개발을 자율적으로 후원할 수 있어요.</p>
+ <h2 id="tipTitle">BaseSlip 제작자 후원</h2>
+ <p>모든 기능은 무료예요. 도움이 됐다면 제작자에게 자율적으로 팁을 보낼 수 있어요.</p>
  <div class="qrbox">
-  <img src="./address.svg" id="qr" width="164" height="164" alt="개발 후원용 공개 주소 QR 코드">
-  <strong>USDC · Base</strong>
+  <img src="./address.svg" id="qr" width="164" height="164" alt="제작자 후원용 공개 주소 QR 코드">
+  <strong>USDC · Base 메인넷</strong>
   <div class="addr" id="publicAddr"><span>0x37450ad439eaA73BDE76</span><span>64C20Ac4758c4F6b7b0b</span></div>
  </div>
  <button class="primary" id="copyTip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg> 후원 주소 복사</button>
- <p class="legal">Base 메인넷의 USDC만 지원해요. QR에는 주소만 들어 있어요. 보내기 전에 네트워크와 전체 주소를 확인하세요. 거래 내역은 공개되고, 수수료가 들 수 있으며, 전송 후 취소할 수 없어요.</p>
- <a class="text" rel="noreferrer noopener" target="_blank" href="https://basescan.org/address/0x37450ad439eaA73BDE7664C20Ac4758c4F6b7b0b">BaseScan <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg></a>
+ <p class="legal">Base 메인넷의 USDC만 지원해요. QR에는 주소만 들어 있어요. 보내기 전에 네트워크와 전체 주소를 확인하세요. 거래 내역은 공개되고, 수수료가 들 수 있으며, 전송 후 취소할 수 없어요. 이 사이트는 지갑 연결, 서명, 복구 문구를 요구하지 않아요.</p>
+ <div class="tiprefs">
+  <a class="text" rel="noreferrer noopener" target="_blank" href="https://github.com/choterry77777-ux/baseslip#optional-support">GitHub에서 주소 대조 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg></a>
+  <a class="text" rel="noreferrer noopener" target="_blank" href="https://basescan.org/address/0x37450ad439eaA73BDE7664C20Ac4758c4F6b7b0b">BaseScan <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg></a>
+ </div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 </body>

@@ -188,7 +188,17 @@ $('share').onclick=async()=>{
  if(await copy(url))toast(t('거래 해시만 포함된 링크를 복사했어요.','Link copied with just the public hash.'));
  else {location.hash='tx='+current.report.hash;toast(t('브라우저 주소 표시줄에서 복사하세요.','Copy the link from the browser address bar.'));}
 };
-for(const btn of document.querySelectorAll('[data-tip]'))btn.onclick=()=>{$('tip').showModal();$('tip').scrollTop=0};
+function showSupport() {
+ if(!$('tip').open)$('tip').showModal();
+ $('tip').scrollTop=0;
+}
+for(const btn of document.querySelectorAll('[data-tip]'))btn.onclick=showSupport;
+$('tip').addEventListener('close',()=>{
+ if(location.hash==='#support') {
+  history.replaceState(history.state,'',location.pathname+location.search);
+  document.querySelector('[data-tip]').focus({preventScroll:true});
+ }
+});
 $('closeTip').onclick=()=>$('tip').close();
 $('tip').onclick=e=>{if(e.target!==$('tip'))return;const r=$('tip').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('tip').close()};
 const copyDefault=$('copyTip').innerHTML;
@@ -198,6 +208,8 @@ $('copyTip').onclick=async()=>{
  clearTimeout(tipTimer);tipTimer=setTimeout(()=>{$('copyTip').innerHTML=copyDefault},2600);
 };
 function fromHash(){
+ if(location.hash==='#support'){showSupport();return}
+ if($('tip').open)$('tip').close();
  if(location.hash==='#data'){$('data').open=true;return}
  if(busy || !location.hash.startsWith('#tx='))return;
  const h=location.hash.slice(4);

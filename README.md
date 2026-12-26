@@ -75,3 +75,11 @@ An address does not identify a person or prove why money moved. Keep a separate 
 Contributions focused on reliability, accessibility and localization are welcome. Use synthetic data in tests and issues. Do not include secrets, identifying information or customer histories. BaseSlip was developed with AI assistance. All features are free. The live page has an optional support link.
 
 MIT licensed. Original source and art are included. The static support QR encodes only the public project address. If self-hosting a fork, update or remove the support UI and QR together.
+
+### Optional support
+
+If this project saved you time, you can [leave the maker a tip](https://cholab.kr/baseslip/en/#support). All features are free. No paid upgrades, investment returns or perks.
+
+The project accepts **native USDC on Base mainnet** at `0x37450ad439eaA73BDE7664C20Ac4758c4F6b7b0b`. Confirm the entire address and network before you send. Transfers are public, may cost a fee and cannot be reversed. BaseSlip never asks you to sign, connect a wallet or share secrets. Ignore anyone offering a replacement address in an issue or message.
+
+[제작자 후원 안내](https://cholab.kr/baseslip/#support)에서 위 주소와 전체 주소가 같은지 확인하세요. 다른 주소를 안내하는 메시지는 무시하세요.
