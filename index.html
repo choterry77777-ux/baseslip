@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f9f5">
+<title>BaseSlip · Base USDC 입금 확인과 이체 내역 저장</title>
+<meta name="description" content="BaseScan 링크나 거래 해시로 Base USDC 수신 주소와 실수령액을 대조하세요. 지갑 연결 없이 두 곳에서 확인하고 PDF, CSV, JSON으로 저장할 수 있어요.">
+<link rel="canonical" href="https://cholab.kr/baseslip/">
+<link rel="alternate" hreflang="en" href="https://cholab.kr/baseslip/en/">
+<link rel="alternate" hreflang="ko" href="https://cholab.kr/baseslip/">
+<link rel="alternate" hreflang="x-default" href="https://cholab.kr/baseslip/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BaseSlip · Base USDC 입금 확인과 이체 내역 저장">
+<meta property="og:description" content="BaseScan 링크나 거래 해시로 Base USDC 수신 주소와 실수령액을 대조하세요. 지갑 연결 없이 두 곳에서 확인하고 PDF, CSV, JSON으로 저장할 수 있어요.">
+<meta property="og:url" content="https://cholab.kr/baseslip/">
+<meta property="og:image" content="https://cholab.kr/baseslip/share-ko.png">
+<meta property="og:image:alt" content="BaseSlip · Base USDC 입금 확인과 이체 내역 저장">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15c-1 0-1-1-1-2V6q0-3 3-3h7q2 0 2 2"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="m12 20-8-8C-1 6 7 0 12 6 17 0 25 6 20 12Z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M7 17 18 6M7 6h11v11"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M9 6H6a2 2 0 0 0-2 2v11h16V8a2 2 0 0 0-2-2h-3M12 14V2m-4 4 4-4 4 4"/></symbol>
+ <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+ <symbol id="i-demo" viewBox="0 0 24 24"><path d="m5 3 15 9-15 9Z"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15l-3-2-4 2-4-2-3 2V3zM14 2v6h5M9 12h6M9 16h4"/></symbol>
+ </svg>
+<header class="top"><div class="wrap nav">
+ <a class="brand" href="./" aria-label="BaseSlip"><img width="35" height="35" src="./mark.svg" alt="">BaseSlip</a>
+ <nav aria-label="주 메뉴">
+  <a href="#guide" class="guide-link">확인 방법</a>
+  <a class="lang" hreflang="en" href="en/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> EN</a>
+  <button class="pill" data-tip><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> 후원</button>
+ </nav>
+</div></header>
+<main class="wrap" id="main">
+ <div class="hero">
+  <section class="compose" aria-labelledby="head">
+   <div class="eyebrow"><span class="chain" aria-hidden="true"></span>BASE <span class="dot">/</span> USDC</div>
+   <h1 id="head">USDC 입금,<span> 확인해 볼까요?</span></h1>
+   <p class="lede">Base 거래를 두 곳에서 조회해 받는 주소와 실제로 받은 금액을 대조해요. 지갑 연결은 필요 없어요.</p>
+   <noscript>브라우저에서 자바스크립트를 켜거나 아래의 명령줄 도구를 사용하세요.</noscript>
+   <form id="lookup" autocomplete="off" novalidate>
+    <div class="labels"><label for="tx">거래 해시 또는 BaseScan 링크</label><button class="text" id="sample" type="button"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-demo"/></svg> 예시 보기</button></div>
+    <div class="field"><input id="tx" type="text" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="0x… 또는 https://basescan.org/tx/…" aria-describedby="warning" maxlength="420" required><button id="clear" type="button" hidden aria-label="내용 지우기"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+    <p class="note" id="warning">공개 거래 정보만 입력하세요. 개인키나 복구 문구는 절대 넣지 마세요.</p>
+    <div class="duo">
+     <div><label for="payee">받을 주소 <small>선택</small></label><input id="payee" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="0x…" maxlength="100"></div>
+     <div><label for="sum">받을 금액 <small>선택</small></label><div class="field"><input id="sum" type="text" spellcheck="false" placeholder="0.00" inputmode="decimal" maxlength="79"><span class="suffix">USDC</span></div></div>
+    </div>
+    <div class="issue" id="error" role="alert" hidden></div>
+    <button id="submit" class="primary" type="submit"><span>거래 확인하기</span> <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+    <p class="privacy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg> <span>조회 시 거래 해시만 두 노드에 보내요. <a href="#data">자세히</a></span></p>
+   </form>
+  </section>
+  <section class="stage" id="stage" aria-label="USDC 이체 내역" data-state="sample">
+   <div class="stage-title"><span id="stageLabel">결과 미리보기</span><span id="stageRight">BASE / 8453</span></div>
+   <div class="ticket" id="ticket" tabindex="-1">
+    <div class="ticket-head"><b><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file"/></svg> BaseSlip</b><span id="status" class="badge">예시</span></div>
+    <div class="balance"><div class="cap" id="amtLabel">순입금액</div><div class="number"><b id="total">125.00</b> <span id="ticker">USDC</span></div><span id="time">Base 네트워크 · 예시 데이터</span></div>
+    <div class="split"></div>
+    <dl id="facts">
+     <div><dt>보낸 주소</dt><dd id="rFrom">0x74b2…91cd</dd></div>
+     <div><dt>받은 주소</dt><dd id="rTo">0x95a1…a31e</dd></div>
+     <div><dt>거래 해시</dt><dd id="rTx">0xe915…3bc9</dd></div>
+     <div><dt>블록</dt><dd id="rBlock">—</dd></div>
+    </dl>
+    <div class="split"></div>
+    <div id="summary" role="status" aria-live="polite">거래를 조회하면 이곳에 실제 내역과 일치 여부가 표시돼요.</div>
+    <div class="barcode" aria-hidden="true"></div>
+    <div id="fine">예시용 · 실제 거래가 아닙니다</div>
+   </div>
+   <div class="actions" id="actions" hidden>
+    <button id="print"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg> PDF 저장</button>
+    <button id="csv">CSV</button>
+    <button id="json">JSON</button>
+    <button id="share"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-share"/></svg> 링크 복사</button>
+   </div>
+   <div class="inspect" id="inspect" hidden><a id="explorer" href="https://basescan.org" target="_blank" rel="noreferrer noopener">BaseScan <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg></a><button id="detail">상세 내역 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div>
+   <div class="stage-tip" id="stageTip">지갑 연결 없음  ·  서명 없음  ·  무료</div>
+  </section>
+ </div>
+ <section id="expanded" class="expanded" hidden aria-labelledby="infoTitle">
+  <div class="flex"><h2 id="infoTitle">상세 내역</h2><button class="text" id="hideDetail">닫기 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+  <dl id="metadata"></dl>
+  <h3>이 거래의 USDC 이동 내역</h3><div id="event-list"></div>
+  <p class="explain">같은 거래를 두 청구서에 중복으로 적용하지 마세요. 블록체인 내역만으로는 보낸 사람의 신원이나 거래 목적을 확인할 수 없어요.</p>
+ </section>
+ <div class="after" hidden id="after"><span>도움이 됐다면 도구를 다른 사람에게 알려 주세요.</span><button data-tip class="text"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> 개발 후원</button></div>
+ <section class="guide" id="guide">
+  <div><p class="cap">검증 기준</p><h2>확인 방법</h2><p class="explain">공개된 블록체인 기록을 읽어요. 여러 건을 확인할 때는 별도 패키지가 필요 없는 명령줄 도구를 써 보세요.</p><a href="./baseslip.zip" class="text" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg> 소스와 일괄 조회 도구 받기</a></div>
+  <div class="questions">
+   <details><summary>어떤 USDC를 확인하나요?</summary><p>Base 메인넷(8453)에서 Circle이 발행한 USDC의 Transfer 이벤트만 집계해요. 이름만 같은 다른 토큰, 브리지 버전인 USDbC, 다른 네트워크는 제외해요. 공식 계약 주소는 Circle 문서에서 대조할 수 있어요. <a href="https://developers.circle.com/stablecoins/usdc-contract-addresses" rel="noreferrer noopener" target="_blank">Circle ↗</a></p></details>
+   <details><summary>언제 입금 일치로 표시하나요?</summary><p>받을 주소와 금액을 둘 다 입력해야 해요. 같은 거래에서 해당 주소로 들어온 금액에서 나간 금액을 빼고 소수점 여섯 자리까지 대조해요. 두 조회처가 성공한 거래, 블록, USDC 내역에 동의하고 블록이 양쪽에서 최종 확정된 경우에만 일치로 표시해요. 다른 청구서에 쓰인 거래인지는 알 수 없어요.</p></details>
+   <details id="data"><summary>어떤 정보가 전송되나요?</summary><p>페이지 접속 시 웹 서버에 일반 접속 기록이 남을 수 있어요. 조회를 누르면 브라우저가 mainnet.base.org와 base-rpc.publicnode.com에 공개 거래 해시와 블록 조회 요청을 보내요. 두 곳은 IP 주소를 볼 수 있어요. 입력한 예상 주소와 금액은 브라우저에서만 비교해요. 공유 링크에는 거래 해시만 들어가며 그 거래의 공개 내역이 드러나요.</p></details>
+   <details><summary>내역을 어떻게 보관하나요?</summary><p>확인한 거래를 PDF로 인쇄하거나 CSV 또는 JSON으로 저장할 수 있어요. 내역에는 공개 주소와 거래 해시가 포함돼요. 저장한 파일은 수정할 수 있으므로 입금을 확인할 때는 공개 거래를 다시 조회하세요. 세금계산서나 공식 영수증으로 쓸 수 없어요.</p></details>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot"><a href="https://cholab.kr/" class="footerbrand">cholab</a><span>독립적으로 만든 공개 도구예요. Base 및 Circle과 제휴하지 않았어요.</span><a href="./baseslip.zip" download>소스 코드</a><button class="text" data-tip>개발 후원 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button></div></footer>
+<dialog id="tip" aria-labelledby="tipTitle">
+ <div class="flex"><div class="eyebrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> BASESLIP</div><button type="button" id="closeTip" aria-label="닫기"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+ <h2 id="tipTitle">BaseSlip 개발 후원</h2>
+ <p>모든 기능을 무료로 쓸 수 있어요. 도움이 됐다면 공개 도구 개발을 자율적으로 후원할 수 있어요.</p>
+ <div class="qrbox">
+  <img src="./address.svg" id="qr" width="164" height="164" alt="개발 후원용 공개 주소 QR 코드">
+  <strong>USDC · Base</strong>
+  <div class="addr" id="publicAddr">0x37450ad439eaA73BDE7664C20Ac4758c4F6b7b0b</div>
+ </div>
+ <button class="primary" id="copyTip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg> 후원 주소 복사</button>
+ <p class="legal">Base 메인넷의 USDC만 지원해요. QR에는 주소만 들어 있어요. 보내기 전에 네트워크와 전체 주소를 확인하세요. 거래 내역은 공개되고, 수수료가 들 수 있으며, 전송 후 취소할 수 없어요.</p>
+ <a class="text" rel="noreferrer noopener" target="_blank" href="https://basescan.org/address/0x37450ad439eaA73BDE7664C20Ac4758c4F6b7b0b">BaseScan <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg></a>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

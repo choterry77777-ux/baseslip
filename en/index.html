@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f9f5">
+<title>BaseSlip · Check a USDC payment on Base</title>
+<meta name="description" content="Paste a public Base transaction to compare native USDC transfers, recipient and net amount across two nodes. Save a PDF, CSV or JSON without connecting a wallet.">
+<link rel="canonical" href="https://cholab.kr/baseslip/en/">
+<link rel="alternate" hreflang="en" href="https://cholab.kr/baseslip/en/">
+<link rel="alternate" hreflang="ko" href="https://cholab.kr/baseslip/">
+<link rel="alternate" hreflang="x-default" href="https://cholab.kr/baseslip/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BaseSlip · Check a USDC payment on Base">
+<meta property="og:description" content="Paste a public Base transaction to compare native USDC transfers, recipient and net amount across two nodes. Save a PDF, CSV or JSON without connecting a wallet.">
+<meta property="og:url" content="https://cholab.kr/baseslip/en/">
+<meta property="og:image" content="https://cholab.kr/baseslip/share-en.png">
+<meta property="og:image:alt" content="BaseSlip · Check a USDC payment on Base">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lookup</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15c-1 0-1-1-1-2V6q0-3 3-3h7q2 0 2 2"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="m12 20-8-8C-1 6 7 0 12 6 17 0 25 6 20 12Z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M7 17 18 6M7 6h11v11"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M9 6H6a2 2 0 0 0-2 2v11h16V8a2 2 0 0 0-2-2h-3M12 14V2m-4 4 4-4 4 4"/></symbol>
+ <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+ <symbol id="i-demo" viewBox="0 0 24 24"><path d="m5 3 15 9-15 9Z"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M4 15v5h16v-5"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15l-3-2-4 2-4-2-3 2V3zM14 2v6h5M9 12h6M9 16h4"/></symbol>
+ </svg>
+<header class="top"><div class="wrap nav">
+ <a class="brand" href="./" aria-label="BaseSlip"><img width="35" height="35" src="../mark.svg" alt="">BaseSlip</a>
+ <nav aria-label="Main navigation">
+  <a href="#guide" class="guide-link">How it works</a>
+  <a class="lang" hreflang="ko" href="../"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> 한국어</a>
+  <button class="pill" data-tip><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> Support</button>
+ </nav>
+</div></header>
+<main class="wrap" id="main">
+ <div class="hero">
+  <section class="compose" aria-labelledby="head">
+   <div class="eyebrow"><span class="chain" aria-hidden="true"></span>BASE <span class="dot">/</span> USDC</div>
+   <h1 id="head">Did the USDC <span>arrive?</span></h1>
+   <p class="lede">Check the recipient and net amount against two sources on Base. No wallet connection needed.</p>
+   <noscript>Enable JavaScript or download the CLI below to check a transfer.</noscript>
+   <form id="lookup" autocomplete="off" novalidate>
+    <div class="labels"><label for="tx">Transaction hash or BaseScan link</label><button class="text" id="sample" type="button"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-demo"/></svg> Try example</button></div>
+    <div class="field"><input id="tx" type="text" spellcheck="false" autocapitalize="none" autocomplete="off" placeholder="0x… or https://basescan.org/tx/…" aria-describedby="warning" maxlength="420" required><button id="clear" type="button" hidden aria-label="Clear fields"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+    <p class="note" id="warning">Public transactions only. Never paste a private key or recovery phrase.</p>
+    <div class="duo">
+     <div><label for="payee">Recipient address <small>Optional</small></label><input id="payee" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="0x…" maxlength="100"></div>
+     <div><label for="sum">Expected amount <small>Optional</small></label><div class="field"><input id="sum" type="text" spellcheck="false" placeholder="0.00" inputmode="decimal" maxlength="79"><span class="suffix">USDC</span></div></div>
+    </div>
+    <div class="issue" id="error" role="alert" hidden></div>
+    <button id="submit" class="primary" type="submit"><span>Check payment</span> <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button>
+    <p class="privacy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg> <span>Only the transaction hash is sent to both nodes. <a href="#data">Details</a></span></p>
+   </form>
+  </section>
+  <section class="stage" id="stage" aria-label="USDC transfer report" data-state="sample">
+   <div class="stage-title"><span id="stageLabel">Receipt preview</span><span id="stageRight">BASE / 8453</span></div>
+   <div class="ticket" id="ticket" tabindex="-1">
+    <div class="ticket-head"><b><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-file"/></svg> BaseSlip</b><span id="status" class="badge">Sample</span></div>
+    <div class="balance"><div class="cap" id="amtLabel">Net received</div><div class="number"><b id="total">125.00</b> <span id="ticker">USDC</span></div><span id="time">Base network · Sample data</span></div>
+    <div class="split"></div>
+    <dl id="facts">
+     <div><dt>From</dt><dd id="rFrom">0x74b2…91cd</dd></div>
+     <div><dt>To</dt><dd id="rTo">0x95a1…a31e</dd></div>
+     <div><dt>Transaction</dt><dd id="rTx">0xe915…3bc9</dd></div>
+     <div><dt>Block</dt><dd id="rBlock">—</dd></div>
+    </dl>
+    <div class="split"></div>
+    <div id="summary" role="status" aria-live="polite">Your transfer details and comparison will appear here.</div>
+    <div class="barcode" aria-hidden="true"></div>
+    <div id="fine">SAMPLE · NO REAL PAYMENT</div>
+   </div>
+   <div class="actions" id="actions" hidden>
+    <button id="print"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg> Print / PDF</button>
+    <button id="csv">CSV</button>
+    <button id="json">JSON</button>
+    <button id="share"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-share"/></svg> Copy link</button>
+   </div>
+   <div class="inspect" id="inspect" hidden><a id="explorer" href="https://basescan.org" target="_blank" rel="noreferrer noopener">BaseScan <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg></a><button id="detail">Full details <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></button></div>
+   <div class="stage-tip" id="stageTip">No wallet  ·  No signing  ·  Free</div>
+  </section>
+ </div>
+ <section id="expanded" class="expanded" hidden aria-labelledby="infoTitle">
+  <div class="flex"><h2 id="infoTitle">Full details</h2><button class="text" id="hideDetail">Close <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+  <dl id="metadata"></dl>
+  <h3>Native USDC transfer events</h3><div id="event-list"></div>
+  <p class="explain">A transfer does not identify the person behind an address or establish what they paid for. Never count the same transaction twice.</p>
+ </section>
+ <div class="after" hidden id="after"><span>Know someone who checks payments? Share the tool with them.</span><button data-tip class="text"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> Support BaseSlip</button></div>
+ <section class="guide" id="guide">
+  <div><p class="cap">Under the hood</p><h2>How it works</h2><p class="explain">We read public transaction records. For batches, the downloadable command-line tool checks up to 20 transfers at a time.</p><a href="../baseslip.zip" class="text" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg> Get the source &amp; batch CLI</a></div>
+  <div class="questions">
+   <details><summary>Which USDC transfers count?</summary><p>Only Transfer events from Circle’s native USDC contract on Base mainnet (8453) count. Lookalike tokens, bridged USDbC and transfers on other networks are excluded. Check the contract address at <a href="https://developers.circle.com/stablecoins/usdc-contract-addresses" rel="noreferrer noopener" target="_blank">Circle ↗</a></p></details>
+   <details><summary>What counts as a match?</summary><p>Enter both the expected address and amount. We subtract outgoing USDC from incoming USDC for that address within this transaction. A match requires exact agreement to six decimals, a successful receipt, identical block and transfer data, and a finalized block on both nodes. Check for reused transactions separately.</p></details>
+   <details id="data"><summary>What leaves my device?</summary><p>Our host may keep normal page access logs. When you check, your browser sends the public transaction hash and block queries to mainnet.base.org and base-rpc.publicnode.com. They can see your IP address. Your expected amount and address stay in the browser. Shared links include the transaction hash, which reveals its public history.</p></details>
+   <details><summary>Can I keep a record?</summary><p>Print the report or export CSV or JSON after a lookup. Files include public addresses and the transaction hash. Anyone can modify a file, so check the public transaction again before relying on it. This report is not a tax invoice.</p></details>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap foot"><a href="https://cholab.kr/" class="footerbrand">cholab</a><span>Independent open-source tool. No affiliation with Base or Circle.</span><a href="../baseslip.zip" download>Source code</a><button class="text" data-tip>Support BaseSlip <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button></div></footer>
+<dialog id="tip" aria-labelledby="tipTitle">
+ <div class="flex"><div class="eyebrow"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> BASESLIP</div><button type="button" id="closeTip" aria-label="Close"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button></div>
+ <h2 id="tipTitle">Support BaseSlip</h2>
+ <p>Every feature is free. If this tool saved you time, you can leave a voluntary tip for its development.</p>
+ <div class="qrbox">
+  <img src="../address.svg" id="qr" width="164" height="164" alt="Public address for optional tips">
+  <strong>USDC · Base</strong>
+  <div class="addr" id="publicAddr">0x37450ad439eaA73BDE7664C20Ac4758c4F6b7b0b</div>
+ </div>
+ <button class="primary" id="copyTip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg> Copy tip address</button>
+ <p class="legal">Only native USDC on Base mainnet. The QR contains the address alone. Verify the full address and network in your wallet. Transfers are public, may incur fees and cannot be reversed.</p>
+ <a class="text" rel="noreferrer noopener" target="_blank" href="https://basescan.org/address/0x37450ad439eaA73BDE7664C20Ac4758c4F6b7b0b">BaseScan <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg></a>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

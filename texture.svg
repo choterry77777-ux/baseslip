@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="650" viewBox="0 0 600 650" fill="none">
+<defs>
+ <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#a6e6cb" opacity=".2"/></pattern>
+ <path id="r" d="M-165 272C38 282 18 127 191 126s208-28 260-112 151-68 263-62" stroke="#95d4b9" stroke-width=".8"/>
+ <g id="wave"><use href="#r"/><use href="#r" y="9"/><use href="#r" y="18"/><use href="#r" y="27"/><use href="#r" y="36"/><use href="#r" y="45"/><use href="#r" y="54"/><use href="#r" y="63"/><use href="#r" y="72"/><use href="#r" y="81"/><use href="#r" y="90"/><use href="#r" y="99"/><use href="#r" y="108"/><use href="#r" y="117"/><use href="#r" y="126"/></g>
+</defs>
+<path fill="url(#grid)" d="M0 0H600V650H0z"/>
+<g opacity=".22"><use href="#wave" y="-97"/><use href="#wave" transform="rotate(180 300 347)"/></g>
+</svg>

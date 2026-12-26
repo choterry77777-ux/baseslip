@@ -1,0 +1,54 @@
+# BaseSlip
+
+[Check a transfer](https://cholab.kr/baseslip/en/) · [한국어로 확인](https://cholab.kr/baseslip/) · [How the checks work](https://cholab.kr/baseslip/en/#guide)
+
+Someone sent you a screenshot saying a USDC invoice was paid. Check the public Base transaction, the address you expected and the **net** amount that actually reached it.
+
+![BaseSlip preview with clearly labelled sample data](share-en.png)
+
+* Paste a BaseScan transaction URL or a public transaction hash. Enter both the intended address and expected amount to get a match.
+* Two public RPC endpoints must agree on the successful transaction, the block and the native USDC transfer events. Both must report finality through that block.
+* A payment of 125 USDC into an address and 25 USDC out in the same transaction is a net 100. The checker will reject an expected 125. Calculations use integer micro-USDC.
+* Download the individual events as CSV, inspect the complete JSON or use Print / PDF. Shared links put only the public transaction hash in the URL fragment. Opening a shared link does not perform a lookup.
+* There is no wallet connection, signature, backend account, telemetry SDK or runtime dependency. The offline example uses synthetic data and does not produce an export.
+
+## Run locally
+
+Use Node.js 20 or newer. The tests work offline, including simulated disagreement between nodes.
+
+```sh
+node --test test/*.test.mjs
+node cli.mjs --help
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local English page](http://127.0.0.1:8000/en/) or [한국어](http://127.0.0.1:8000/). Replace the placeholders in the next example with public values. **Never paste a private key, recovery phrase or API token.** A transaction hash and a prefixed private key can look identical.
+
+```sh
+node cli.mjs PUBLIC_BASESCAN_TX_URL --to RECIPIENT_ADDRESS --amount 100
+node cli.mjs --file payments.tsv --csv > transfers.csv
+```
+
+Use a UTF-8 TSV with no header, one public transaction per line. Separate the URL or hash, optional recipient, and optional expected amount with tabs. A batch accepts at most 20 transactions and refuses duplicate hashes. Each CSV row describes an event. The net amount refers to the transaction and target, so never sum that column across events.
+
+Exit code 0 means every row matched and finalized. Code 1 means at least one row did not match or had insufficient expectations. Code 2 means invalid input or a lookup problem. A failed network check issues no report.
+
+## Verification boundaries
+
+The reader uses [Base mainnet](https://docs.base.org/get-started/connect-to-base) (8453), the [Circle USDC contract](https://developers.circle.com/stablecoins/usdc-contract-addresses) and the [Transfer event](https://eips.ethereum.org/EIPS/eip-20). Other chains, USDbC, lookalike tokens, approval events, reverted calls and self-transfers cannot produce a match. A net amount is computed within one transaction. It is not a current balance.
+
+The browser sends public transaction hashes and public block queries directly to mainnet.base.org and base-rpc.publicnode.com. Each provider sees your network address. Expected recipients and amounts are compared locally. The host of the page may keep ordinary web access logs. The app does not store lookup history. Public nodes can lag, rate-limit or fail together. This is a cross-check using two RPC services, not a cryptographic proof or an audited settlement service.
+
+An address does not identify a person or prove why money moved. Keep a separate ledger to prevent reuse across invoices and rerun the check instead of trusting a screenshot or file. This report is not a tax invoice. For sensitive work verify independently. BaseSlip is independent of Base and Circle.
+
+## 한국어 사용법
+
+[BaseSlip](https://cholab.kr/baseslip/)에 공개 거래 링크를 붙여 넣고 받을 주소와 금액을 입력하세요. 거래 안에서 해당 주소로 들어온 USDC와 나간 USDC의 차액을 대조해요. 확인할 주소와 금액을 모두 입력하고 두 조회처에서 최종 확정까지 확인해야 **입금 일치**로 표시돼요. 같은 거래를 다른 청구서에 이미 사용했는지는 따로 확인하세요.
+
+주소나 복구 문구를 지갑과 연결할 필요가 없어요. 개인키나 복구 문구를 입력하지 마세요. 저장한 자료에는 공개 거래 내역이 들어 있어요. 다른 사람에게 전달할 때 공개 범위를 확인하세요.
+
+## Project
+
+Contributions focused on reliability, accessibility and localization are welcome. Use synthetic data in tests and issues. Do not include secrets, identifying information or customer histories. BaseSlip was developed with AI assistance. All features are free. The live page has an optional support link.
+
+MIT licensed. Original source and art are included. The static support QR encodes only the public project address. If self-hosting a fork, update or remove the support UI and QR together.
