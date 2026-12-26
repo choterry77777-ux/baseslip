@@ -126,3 +126,46 @@ test('export counts the net amount only once across related events',()=>{
  assert.equal(text.length,3);
  assert.equal(text[1].split(',')[11],'"1"');assert.equal(text[2].split(',')[11],'""');
 });
+test('every top-level settlement claim has exactly one spelling and one value',()=>{
+ const plain=JSON.stringify(publicResponse);
+ for (const first of ['"success":false,','"amount":"5",','"payer":null,','"transact\\u0069on":"",','"\\u0073uccess":false,']){
+  const repeated='{'+first+plain.slice(1);
+  assert.throws(()=>parseResponse(repeated),error('badResponse'));
+  assert.throws(()=>parseResponse(Buffer.from(repeated).toString('base64')),error('badResponse'));
+ }
+ for (const extensions of [null,1,[],'ignored'])assert.throws(()=>parseResponse(JSON.stringify({...publicResponse,extensions})),error('badResponse'));
+ const metadata={memo:'text }[]{ "quoted" \\ end',item:{network:'another',foo:[1,2]}};
+ const original=JSON.stringify({...publicResponse,extensions:metadata},null,3);
+ assert.deepEqual(parseResponse(original),parseResponse(plain));
+});
+test('do not accept conflicting hashes at the same finalized height',async()=>{
+ const fetchFn=rpc((v,url,_,p)=>{
+  if(p[0]==='finalized')v.result={number:'0x70',hash:url.includes('publicnode')?other:bh};
+ });
+ await assert.rejects(verify(hash,{fetchFn}),error('disagree'));
+ const inconsistent=rpc((v,url,_,p)=>{if(p[0]==='finalized')v.result.hash=other});
+ await assert.rejects(verify(hash,{fetchFn:inconsistent}),error('disagree'));
+});
+test('report preserves both providers’ finality heights and the lower cutoff',async()=>{
+ const fetchFn=rpc((v,url,_,p)=>{if(p[0]==='finalized'&&url.includes('publicnode'))v.result={number:'0x69',hash:other}});
+ const r=await verify(hash,{fetchFn});
+ assert.deepEqual(r.finalityHeads.map(i=>i.block),[100,105]);
+ assert.deepEqual(r.finalityHeads.map(i=>i.source),r.sources);
+ assert.equal(r.finalizedThrough,100);
+ assert.equal(r.finalized,true);
+});
+test('cap response bytes even for an absent or understated Content-Length',async()=>{
+ for (const headers of [{},{'Content-Length':'1'},{'Content-Length':'3000001'}]){
+  const fetchFn=async()=>new Response(new Uint8Array(3000001),{headers});
+  await assert.rejects(verify(hash,{fetchFn}),error('tooLarge'));
+ }
+});
+test('streaming JSON accepts split chunks, refuses malformed UTF-8 and empty bodies',async()=>{
+ const fetchFn=async(url,options)=>{
+   const data=await (await rpc()(url,options)).json();
+   const bytes=new TextEncoder().encode(JSON.stringify(data));
+   return new Response(new ReadableStream({start(c){c.enqueue(bytes.slice(0,6));c.enqueue(bytes.slice(6));c.close()}}));
+ };
+ assert.equal((await verify(hash,{fetchFn})).hash,hash);
+ for (const body of [null,new Uint8Array([255,255])])await assert.rejects(verify(hash,{fetchFn:async()=>new Response(body)}),error('unavailable'));
+});

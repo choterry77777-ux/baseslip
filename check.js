@@ -63,11 +63,13 @@ export function extract(hash,receipt) {
 export function compare(a,b) {
   need(a && b && a.source!==b.source, 'unavailable');
   need(JSON.stringify(a.receipt)===JSON.stringify(b.receipt) && a.time===b.time, 'disagree');
+  if (a.finalized===b.finalized) need(a.finalHash===b.finalHash,'disagree');
   const finalizedThrough=Math.min(a.finalized,b.finalized);
   return {network:'Base',chainId:8453,contract:TOKEN,...a.receipt,
     timestamp:new Date(a.time*1000).toISOString(),finalizedThrough,
     finalized:finalizedThrough>=a.receipt.block,checkedAt:new Date().toISOString(),
-    sources:[a.source,b.source]};
+    sources:[a.source,b.source],
+    finalityHeads:[a,b].map(p=>({source:p.source,block:p.finalized,blockHash:p.finalHash}))};
 }
 export function decide(report,want='',amount='') {
   const to=recipient(want), expected=micro(amount);
@@ -97,6 +99,31 @@ export function decide(report,want='',amount='') {
     senders:[...new Set(incoming.filter(x=>BigInt(x.raw)>0n).map(x=>x.from))],
     incoming:units(sum(incoming)),outgoing:units(sum(outgoing)),recipients};
 }
+// Cap decoded bytes even when the response has no Content-Length, or is compressed.
+async function boundedJSON(response) {
+  const limit=3_000_000;
+  need(!(Number(response.headers?.get?.('content-length'))>limit),'tooLarge');
+  if (!response.body?.getReader) {
+    // Allow simple offline test doubles. Native responses always use a stream.
+    need(!('body' in response) && typeof response.json==='function','unavailable');
+    return response.json();
+  }
+  const reader=response.body.getReader(), decoder=new TextDecoder('utf-8',{fatal:true});
+  let text='',bytes=0,finished=false;
+  try {
+    while(true) {
+      const {done,value}=await reader.read();
+      if(done){finished=true;break}
+      bytes+=value.byteLength;
+      need(bytes<=limit,'tooLarge');
+      text+=decoder.decode(value,{stream:true});
+    }
+    return JSON.parse(text+decoder.decode());
+  } finally {
+    if(!finished)reader.cancel().catch(()=>{});
+    reader.releaseLock();
+  }
+}
 async function batch(source, calls, signal, fetchFn) {
   const payload=calls.map(([method,params],i)=>({jsonrpc:'2.0',id:i+1,method,params}));
   let r;
@@ -106,8 +133,7 @@ async function batch(source, calls, signal, fetchFn) {
       signal,body:JSON.stringify(payload)});
     if (r.status===429) throw new CheckError('rateLimit');
     need(r.ok,'unavailable');
-    need(!(Number(r.headers?.get?.('content-length'))>3000000),'tooLarge');
-    const data=await r.json();
+    const data=await boundedJSON(r);
     need(Array.isArray(data) && data.length===calls.length,'unavailable');
     return payload.map(({id})=>{
       const results=data.filter(v=>v?.id===id && v.jsonrpc==='2.0');
@@ -132,7 +158,9 @@ async function read(source,hash,signal,fetchFn) {
   need(final && H.test(final.hash),'unavailable');
   const time=integer(block.timestamp);
   need(time>0 && time*1000<=Date.now()+120000,'invalidReply');
-  return {source,receipt,time,finalized:integer(final.number)};
+  const finalized=integer(final.number),finalHash=word(final.hash);
+  if(finalized===receipt.block)need(finalHash===receipt.blockHash,'disagree');
+  return {source,receipt,time,finalized,finalHash};
 }
 export async function verify(raw,{fetchFn=globalThis.fetch,timeout=18000}={}) {
   const hash=txHash(raw);

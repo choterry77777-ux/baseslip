@@ -1,1 +1,1 @@
-{"name":"baseslip","private":true,"version":"1.2.1","type":"module","description":"Compare Base USDC receipts from two public nodes. Read-only, no wallet required.","license":"MIT","engines":{"node":">=20"},"scripts":{"test":"node --test test/*.test.mjs"}}
+{"name":"baseslip","private":true,"version":"1.3.0","type":"module","description":"Compare Base USDC receipts from two public nodes. Read-only, no wallet required.","license":"MIT","engines":{"node":">=20"},"scripts":{"test":"node --test test/*.test.mjs"}}

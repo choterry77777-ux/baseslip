@@ -42,6 +42,7 @@
 <header class="top"><div class="wrap nav">
  <a class="brand" href="./" aria-label="BaseSlip"><img width="35" height="35" src="../mark.svg" alt="">BaseSlip</a>
  <nav aria-label="Main navigation">
+  <a class="x402-link" href="x402/" aria-label="x402 response checker">x402<span> checker</span></a>
   <a href="#guide" class="guide-link">How it works</a>
   <a class="lang" hreflang="ko" href="../"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> 한국어</a>
   <button class="pill" data-tip><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> Support</button>
@@ -102,7 +103,7 @@
  </section>
  <div class="after" hidden id="after"><span>Know someone who checks payments? Share the tool with them.</span><button data-tip class="text"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-heart"/></svg> Support BaseSlip</button></div>
  <section class="guide" id="guide">
-  <div><p class="cap">Under the hood</p><h2>How it works</h2><p class="explain">We read public transaction records. For batches, the downloadable command-line tool checks up to 20 transfers at a time.</p><a href="../baseslip.zip" class="text" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg> Get the source &amp; batch CLI</a><p class="study-link"><a class="text" href="field-notes/">How we reconciled 35 public awards <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></p></div>
+  <div><p class="cap">Under the hood</p><h2>How it works</h2><p class="explain">We read public transaction records. For batches, the downloadable command-line tool checks up to 20 transfers at a time.</p><a href="../baseslip.zip" class="text" download><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg> Get the source &amp; batch CLI</a><p class="study-link"><a class="text" href="x402/">Compare an x402 payment response <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></p><p class="study-link"><a class="text" href="field-notes/">How we reconciled 35 public awards <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow"/></svg></a></p></div>
   <div class="questions">
    <details><summary>Which USDC transfers count?</summary><p>Only Transfer events from Circle’s native USDC contract on Base mainnet (8453) count. Lookalike tokens, bridged USDbC and transfers on other networks are excluded. Check the contract address at <a href="https://developers.circle.com/stablecoins/usdc-contract-addresses" rel="noreferrer noopener" target="_blank">Circle ↗</a></p></details>
    <details><summary>What counts as a match?</summary><p>Enter both the expected address and amount. We subtract outgoing USDC from incoming USDC for that address within this transaction. A match requires exact agreement to six decimals, a successful receipt, identical block and transfer data, and a finalized block on both nodes. Check for reused transactions separately.</p></details>

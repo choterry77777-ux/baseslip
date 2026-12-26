@@ -35,6 +35,15 @@ Exit code 0 means every row matched and finalized. Code 1 means at least one row
 
 ## Check a public x402 v2 settlement response
 
+[Open the browser checker](https://cholab.kr/baseslip/en/x402/) · [한국어로 응답 확인](https://cholab.kr/baseslip/x402/)
+
+Choose [Try example](https://cholab.kr/baseslip/en/x402/#example) to run two offline cases with the same response. A reported 250,000 atomic units is 0.25 USDC. In one case the recipient sends 0.05 back out in the same transaction. Only 0.20 remains. Switching to **Full amount** removes the outgoing transfer. No report can be exported for these simulated cases.
+
+For a real payment, decode only the public response. Check the full transaction hash before sending it to a public node. Compare against the recipient and amount on the original invoice, independently of the response. A successful server response cannot by itself confirm settlement or service delivery. Duplicate response keys and conflicting claims cannot produce a match. The downloadable JSON includes the public receipt and expectations, without the original header or extension data.
+
+The live report records each provider’s finalized block number and hash at lookup time. The two tips can lag differently. BaseSlip uses the lower height and rejects conflicting hashes at the same finalized height. A later query cannot reproduce a historical node’s exact view.
+
+
 The CLI can read a single [PAYMENT-RESPONSE](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/http.md) header, its Base64 value, or the decoded [SettlementResponse](https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md) JSON. Use the public response only. Never supply a PAYMENT-SIGNATURE, auth header or full HTTP log.
 
 ```sh
