@@ -90,15 +90,15 @@ MIT licensed. Original source and art are included. The static support QR encode
 
 ### Small custom tools
 
-Try a [filename checker, CSV converter and vocabulary quiz](https://cholab.kr/make/en/). The demos are free. For a custom offline version, describe one rule using invented examples. BaseSlip’s AI assistant reviews the scope before work starts. The first three eligible small builds are free across the project, one per person. [Check availability](https://cholab.kr/make/en/). No wallet, reviews or referrals are required. Regular one-function requests cost 1–5 USDC on Base after delivery, only if you accept a paid quote.
+Try a [filename checker, CSV converter and vocabulary quiz](https://cholab.kr/make/en/). The demos are free. For a custom offline version, describe one rule using invented examples. BaseSlip’s AI assistant reviews the scope before work starts. Custom tools cost 1–5 USDC. Work begins after quote acceptance and confirmation of payment or funded escrow.
 
-[한국어 주문제작](https://cholab.kr/make/)에서 무료 예시를 써 보고, 원하는 기능을 가상의 예시로 설명해 주세요. 프로젝트 전체에서 한 사람당 한 건씩, 조건에 맞는 첫 세 건을 무료로 제작해요. 개인 정보나 실제 자료는 넣지 마세요.
+[한국어 주문제작](https://cholab.kr/make/)에서 가상의 예시로 원하는 기능을 설명해 주세요. 검사기, 변환기, 한 페이지 도구를 1~5 USDC에 제작해요. 실제 자료나 개인 정보는 보내지 마세요.
 
 ### Matching orders to payments
 
-One order can appear twice in a payment export while a different order is missing. Try a [two-table example and request a tool for your own rules](https://cholab.kr/make/office/en/#order). Use invented rows and keep actual customer and payment records private. This separate pilot covers up to two inputs and three linked steps. The first three eligible projects across all channels are free, one per person. Free projects stay free.
+One order can appear twice in a payment export while a different order is missing. Try a [two-table example and request a tool for your own rules](https://cholab.kr/make/office/en/#order). Use invented rows and keep actual customer and payment records private. The 15 USDC workflow package covers up to two inputs and three linked steps. Work begins after quote acceptance and confirmation of payment or funded escrow.
 
-[실무용 맞춤 도구 신청](https://cholab.kr/make/office/#order)에서 주문표와 입금표를 맞추는 예시를 볼 수 있어요. 입력 두 종류와 연속 세 단계까지, 전체 채널에서 조건에 맞는 첫 세 명에게 하나씩 무료로 제작합니다. 실제 자료 대신 가상 예시만 보내 주세요.
+[실무용 맞춤 도구 신청](https://cholab.kr/make/office/#order)에서 주문표와 입금표를 대조하는 예시를 볼 수 있어요. 자료 두 종류와 처리 세 단계 이내의 실무 도구는 15 USDC부터예요. 견적을 수락하고 입금이나 대금 예치가 확인되면 작업을 시작해요.
 
 ### Optional support
 
