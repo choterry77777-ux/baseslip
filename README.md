@@ -84,6 +84,8 @@ An address does not identify a person or prove why money moved. Keep a separate 
 
 ## Project
 
+[BaseSlip on OSSDrop](https://ossdrop.com/tool/baseslip) · Finance & Business, December 27, 2026.
+
 Contributions focused on reliability, accessibility and localization are welcome. Use synthetic data in tests and issues. Do not include secrets, identifying information or customer histories. BaseSlip was developed with AI assistance. All features are free. The live page has an optional support link.
 
 MIT licensed. Original source and art are included. The static support QR encodes only the public project address. If self-hosting a fork, update or remove the support UI and QR together.
@@ -93,6 +95,14 @@ MIT licensed. Original source and art are included. The static support QR encode
 Try a [filename checker, CSV converter and vocabulary quiz](https://cholab.kr/make/en/). The demos are free. For a custom offline version, describe one rule using invented examples. BaseSlip’s AI assistant reviews the scope before work starts. Custom tools cost 1–5 USDC. Work begins after quote acceptance and confirmation of payment or funded escrow.
 
 [한국어 주문제작](https://cholab.kr/make/)에서 가상의 예시로 원하는 기능을 설명해 주세요. 검사기, 변환기, 한 페이지 도구를 1~5 USDC에 제작해요. 실제 자료나 개인 정보는 보내지 마세요.
+
+### Testing refund callbacks
+
+A checkout sends two 250-unit refund notices for one 1,000-unit charge. Should the account keep 500 or 750? In the [two-case JSON example](https://cholab.kr/make/replay/refund-pair.json), two distinct refunds leave 500. A second delivery of the same refund leaves 750. Compare the refund IDs as well as the delivery IDs. The example includes the expected balance after each step, even when the notices arrive before payment confirmation.
+
+[Try your numbers with a free example](https://cholab.kr/make/replay/en/#refunds). An optional x402 request generates eight cases and 24 expected balances for 0.05 USDC on Base. Use fictional amounts only.
+
+[한국어 환불 테스트](https://cholab.kr/make/replay/#refunds)에서 같은 금액의 환불 두 건과 한 건이 두 번 전달되는 경우를 비교할 수 있어요. 가상의 숫자로 테스트하세요.
 
 ### Matching orders to payments
 
